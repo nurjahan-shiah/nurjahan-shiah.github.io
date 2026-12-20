@@ -12,7 +12,7 @@
 <meta name="description" content="Nurjahan Ahmed Shiah, York University, graduating April 2027. Work, projects, and contact information.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050508; --surface:#0d0d17; --soft:#171728; --line:#262640;
@@ -211,7 +211,7 @@ body.motion-paused .viz *,body.motion-paused .viz{animation-play-state:paused!im
 .jobs{border-top:1px solid var(--line)}
 .job{display:grid;grid-template-columns:170px 1fr;gap:6px 30px;padding:22px 0;border-bottom:1px solid var(--line)}
 .job:last-child{border-bottom:none}
-.job .when{font-family:var(--mono);font-size:.77rem;color:var(--blue);padding-top:4px;line-height:1.6;white-space:nowrap}
+.job .when{font-family:"JetBrains Mono","IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;letter-spacing:.02em;color:#ffffff;padding-top:4px;line-height:1.6;white-space:nowrap}
 .job h3{margin:0;font-size:1.02rem;font-weight:700;line-height:1.45;color:var(--text)}
 .job .org{font-family:var(--sans);color:#c084fc;font-weight:500}
 .job p{color:var(--muted);margin:5px 0 0;font-size:.95rem;max-width:660px}
@@ -450,6 +450,7 @@ html[data-theme="light"] .url-short{color:#581c87;background:#ede9fe;border-colo
 html[data-theme="light"] .click-bars i{background:#c4b5fd}
 html[data-theme="light"] .click-bars i:last-child{background:#7e22ce}
 html[data-theme="light"] .job .org{color:#7e22ce}
+html[data-theme="light"] .job .when{color:#171728}
 html[data-theme="light"] .cache-slot,html[data-theme="light"] .cache-field input,
 html[data-theme="light"] .worker,html[data-theme="light"] .queue-box{background:#f8f8fd}
 html[data-theme="light"] .cache-slot .k{color:#7e22ce}
