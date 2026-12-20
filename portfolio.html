@@ -37,14 +37,33 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(168,85,247,.65);outl
 
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:rgba(5,5,8,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.nav-in .name{font-weight:700;font-size:1rem;letter-spacing:-.01em;color:var(--text)}
+nav .nav-in{max-width:1440px;display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;padding-left:32px;padding-right:32px}
+.nav-in .name{font-weight:700;font-size:1rem;letter-spacing:-.01em;color:var(--text);white-space:nowrap}
 .nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
 .nav-links a{color:var(--text);font-size:.93rem;font-weight:500;padding:7px 11px;border-radius:8px}
 .nav-links a:hover{color:#c084fc;background:var(--soft);text-decoration:none}
-.theme-btn{appearance:none;background:transparent;border:1.5px solid var(--violet);color:var(--text);font-family:var(--sans);font-size:.93rem;font-weight:600;min-height:40px;padding:7px 16px;border-radius:8px;cursor:pointer}
+.nav-links a.active{color:#e9d5ff;background:var(--soft);font-weight:600;text-decoration:underline;text-decoration-color:var(--violet);text-decoration-thickness:2px;text-underline-offset:5px}
+.nav-links a.active:hover{color:#f3e8ff}
+.theme-btn{appearance:none;background:transparent;border:1.5px solid var(--violet);color:var(--text);font-family:var(--sans);font-size:.93rem;font-weight:600;min-height:40px;padding:7px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .theme-btn:hover{background:var(--soft)}
-@media(max-width:600px){.nav-in{gap:10px}.theme-btn{margin-left:auto;min-height:36px;padding:5px 14px}.nav-links{order:3;flex:1 1 100%}}
+@media(max-width:1180px){
+  nav .nav-in{gap:12px;padding-left:24px;padding-right:24px}
+  .nav-in .name{font-size:.95rem}
+  .nav-links a{font-size:.9rem;padding:7px 8px}
+  .theme-btn{font-size:.9rem;padding:7px 13px}
+}
+@media(max-width:960px){
+  nav .nav-in{gap:8px 12px}
+  .theme-btn{margin-left:auto;min-height:38px}
+  .nav-links{order:3;flex:1 1 100%;margin-left:0}
+  main section{scroll-margin-top:132px}
+}
+@media(max-width:600px){
+  nav .nav-in{gap:6px 10px;padding-left:18px;padding-right:18px}
+  .nav-in .name{font-size:.92rem}
+  .theme-btn{min-height:36px;padding:5px 11px;font-size:.86rem}
+  main section{scroll-margin-top:150px}
+}
 
 /* hero */
 header{padding:84px 0 16px}
@@ -400,6 +419,8 @@ html[data-theme="light"] a{color:#7e22ce}
 html[data-theme="light"] a:hover{color:#581c87}
 html[data-theme="light"] .nav-links a{color:var(--text)}
 html[data-theme="light"] .nav-links a:hover{color:#7e22ce;background:var(--soft)}
+html[data-theme="light"] .nav-links a.active{color:#6b21a8;background:#ede9fe;text-decoration-color:#7e22ce}
+html[data-theme="light"] .nav-links a.active:hover{color:#581c87;background:#ede9fe}
 html[data-theme="light"] .theme-btn{color:#581c87;border-color:#9333ea;background:#ffffff}
 html[data-theme="light"] .theme-btn:hover{background:#f3e8ff}
 html[data-theme="light"] .btn{color:#6b21a8;border-color:#9333ea;background:#ffffff}
@@ -491,7 +512,7 @@ html[data-theme="light"] [stroke="#a6a6c2"]{stroke:#5c5c78}
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </div>
-  <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode">Light</button>
+  <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode">Switch to light mode</button>
 </div></nav>
 
 <header class="wrap">
@@ -1499,7 +1520,7 @@ html[data-theme="light"] [stroke="#a6a6c2"]{stroke:#5c5c78}
   var meta=document.getElementById('colorSchemeMeta');
   function sync(){
     var light=document.documentElement.getAttribute('data-theme')==='light';
-    btn.textContent=light?'Dark':'Light';
+    btn.textContent=light?'Switch to dark mode':'Switch to light mode';
     btn.setAttribute('aria-pressed',light?'true':'false');
     btn.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
     if(meta)meta.setAttribute('content',light?'light':'dark');
@@ -1512,6 +1533,58 @@ html[data-theme="light"] [stroke="#a6a6c2"]{stroke:#5c5c78}
     sync();
   });
   sync();
+})();
+</script>
+
+<script>
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if(!links.length)return;
+  var nav=document.querySelector('nav');
+  var pairs=[
+    ['work','#work'],['projects','#projects'],['playground','#playground'],
+    ['queue','#queue'],['research-data','#research-data'],['research','#research-data'],
+    ['skills','#skills'],['about','#about'],['contact','#contact']
+  ];
+  var targets=[];
+  pairs.forEach(function(pair){
+    var el=document.getElementById(pair[0]);
+    if(el)targets.push({el:el,href:pair[1]});
+  });
+  function setActive(href){
+    links.forEach(function(a){
+      var on=a.getAttribute('href')===href;
+      a.classList.toggle('active',on);
+      if(on)a.setAttribute('aria-current',href==='#certifications'?'page':'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function update(){
+    if(document.body.classList.contains('cert-mode')||window.location.hash==='#certifications'){
+      setActive('#certifications');
+      return;
+    }
+    var line=(nav?nav.offsetHeight:62)+90;
+    var current=null;
+    targets.forEach(function(target){
+      if(target.el.getBoundingClientRect().top<=line)current=target.href;
+    });
+    var doc=document.documentElement;
+    if(window.innerHeight+window.scrollY>=doc.scrollHeight-4)current='#contact';
+    setActive(current);
+  }
+  var ticking=false;
+  function request(){
+    if(ticking)return;
+    ticking=true;
+    window.requestAnimationFrame(function(){ticking=false;update();});
+  }
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request);
+  window.addEventListener('hashchange',function(){request();setTimeout(update,60);});
+  window.addEventListener('load',update);
+  update();
+  setTimeout(update,350);
 })();
 </script>
 </body>
